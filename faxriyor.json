@@ -4,12 +4,14 @@
   "sections": [
     {
       "id": "aksiya",
-      "name": {
+      "name": "Aksiya",
+      "names": {
         "uz": "Aksiya",
         "ru": "Акция",
         "en": "Promo"
       },
-      "description": {
+      "description": "Chegirma effektlari — GitHub Pages'dan",
+      "descriptions": {
         "uz": "Chegirma effektlari — GitHub Pages'dan",
         "ru": "Эффекты для скидок — с GitHub Pages",
         "en": "Discount effects — from GitHub Pages"
