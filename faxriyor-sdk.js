@@ -18,6 +18,7 @@
   const api = {
     connected: false,
     info: null,
+    theme: null,
     ready: new Promise((resolve) => { resolveReady = resolve; }),
 
     call(method, params) {
@@ -59,6 +60,22 @@
     }
   };
 
+  /**
+   * Kengaytmaning joriy dizayni (Kun / Tun / Shimol yog'dusi): <html data-faxriyor-theme="day|night|aurora">
+   * va CSS o'zgaruvchilari (--fx-text, --fx-accent, --fx-gradient, ...). Bo'lim sahifasi ulardan
+   * foydalansa, kengaytma bilan bir xil ko'rinadi. Har almashganda "faxriyor:theme" hodisasi keladi.
+   */
+  function applyTheme(theme) {
+    if (!theme || typeof theme !== 'object') return;
+    const root = document.documentElement;
+    root.dataset.faxriyorTheme = String(theme.name || '');
+    for (const [name, value] of Object.entries(theme.vars || {})) {
+      if (/^--fx-[a-z0-9-]+$/.test(name) && typeof value === 'string') root.style.setProperty(name, value);
+    }
+    api.theme = theme;
+    window.dispatchEvent(new CustomEvent('faxriyor:theme', { detail: theme }));
+  }
+
   window.addEventListener('message', (event) => {
     if (event.source !== window.parent) return;
     if (!/^chrome-extension:\/\/|^moz-extension:\/\//.test(event.origin)) return;
@@ -67,7 +84,10 @@
       api.connected = true;
       api.info = msg;
       api.origin = event.origin;
+      applyTheme(msg.theme);
       resolveReady(msg);
+    } else if (msg.faxriyor === 'theme') {
+      applyTheme(msg.theme);
     } else if (msg.faxriyor === 'response' && pending.has(msg.id)) {
       const p = pending.get(msg.id);
       pending.delete(msg.id);
