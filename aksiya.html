@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aksiya</title>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; color: #f0f8ff; background: transparent; }
+    h2 { margin: 0 0 6px; font-size: 18px; }
+    p { margin: 0 0 14px; font-size: 13px; opacity: .8; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button { padding: 12px; border: 0; border-radius: 10px; font: 700 13px system-ui; color: #fff; cursor: pointer;
+             background: linear-gradient(135deg, #ff7043, #d84315); }
+    button.alt { background: rgba(255,255,255,.1); }
+    #log { margin-top: 12px; font-size: 12px; min-height: 18px; opacity: .85; }
+    .off { padding: 12px; border-radius: 10px; background: rgba(255,80,80,.15); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h2>🎁 Aksiya bo'limi</h2>
+  <p>Bu bo'lim GitHub Pages'dan yuklanadi. Uni o'zgartirsangiz — kengaytmada darhol yangilanadi.</p>
+  <div id="app" class="grid">
+    <button id="add">Aksiya papkasini to'ldirish</button>
+    <button id="burst">Qor portlashi</button>
+    <button id="start" class="alt">Qorni yoqish</button>
+    <button id="stop" class="alt">Qorni o'chirish</button>
+  </div>
+  <div id="log"></div>
+  <script src="faxriyor-sdk.js"></script>
+  <script>
+    const log = (t) => (document.getElementById('log').textContent = t);
+    const run = (fn) => async () => { try { log(await fn()); } catch (e) { log('Xato: ' + e.message); } };
+
+    Faxriyor.ready.then(async (info) => {
+      if (!info) {
+        document.getElementById('app').outerHTML = '<div class="off">Bu sahifa Faxriyor kengaytmasi ichida ishlaydi.</div>';
+        return;
+      }
+      const data = await Faxriyor.storage.get();
+      log(`v${info.version} · ochilgan: ${(data.opens || 0) + 1}-marta`);
+      Faxriyor.storage.set({ opens: (data.opens || 0) + 1 });
+    });
+
+    document.getElementById('add').onclick = run(async () => {
+      const r = await Faxriyor.library.addItems('Aksiya', ['🎁', '🔥', '-20%', 'Faqat bugun chegirma!']);
+      return `Qo'shildi: ${r.added} ta`;
+    });
+    document.getElementById('burst').onclick = run(async () => { await Faxriyor.snow.command('burst'); return 'Portlash!'; });
+    document.getElementById('start').onclick = run(async () => { await Faxriyor.snow.command('start'); return 'Qor yoqildi'; });
+    document.getElementById('stop').onclick = run(async () => { await Faxriyor.snow.command('stop'); return 'Qor o\'chirildi'; });
+  </script>
+</body>
+</html>

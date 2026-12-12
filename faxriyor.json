@@ -1,0 +1,22 @@
+{
+  "format": "faxriyor",
+  "version": 1,
+  "sections": [
+    {
+      "id": "aksiya",
+      "name": "Aksiya",
+      "description": "Chegirma effektlari — GitHub Pages'dan",
+      "url": "https://faxriyor542-ctrl.github.io/faxriyor-sections/aksiya.html",
+      "icon": "fa-gift",
+      "accent": "#ff7043",
+      "height": 420
+    }
+  ],
+  "snow": { "snowmax": 100, "windEnabled": true },
+  "library": {
+    "folders": [
+      { "id": "yangi-yil", "name": "Yangi yil", "active": true, "items": ["🎄", "🎁", "Yangi yilingiz bilan!"] }
+    ]
+  },
+  "extension": { "latestVersion": "1.2.0", "downloadUrl": "", "message": "" }
+}
