@@ -1,48 +1,13 @@
 {
   "format": "faxriyor",
   "version": 1,
-  "sections": [
-    {
-      "id": "aksiya",
-      "name": "Aksiya",
-      "names": {
-        "uz": "Aksiya",
-        "ru": "Акция",
-        "en": "Promo"
-      },
-      "description": "Chegirma effektlari — GitHub Pages'dan",
-      "descriptions": {
-        "uz": "Chegirma effektlari — GitHub Pages'dan",
-        "ru": "Эффекты для скидок — с GitHub Pages",
-        "en": "Discount effects — from GitHub Pages"
-      },
-      "url": "https://faxriyor542-ctrl.github.io/faxriyor-sections/aksiya.html",
-      "icon": "fa-gift",
-      "accent": "#ff7043",
-      "height": 420
-    }
-  ],
-  "snow": {
-    "snowmax": 100,
-    "windEnabled": true
-  },
+  "sections": [],
   "library": {
-    "folders": [
-      {
-        "id": "yangi-yil",
-        "name": "Yangi yil",
-        "active": true,
-        "items": [
-          "🎄",
-          "🎁",
-          "Yangi yilingiz bilan!"
-        ]
-      }
-    ]
+    "folders": []
   },
   "extension": {
     "latestVersion": "1.3.0",
     "downloadUrl": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/faxriyor-chrome-v1.3.0.zip",
-    "message": "Interfeys va hujjatlar endi 3 tilda: o'zbek, rus, ingliz."
+    "message": ""
   }
 }

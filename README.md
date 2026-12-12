@@ -10,7 +10,6 @@ Faxriyor extension. Put it into its own GitHub repository and enable
 |---|---|
 | `faxriyor.json` | The main file the extension checks: sections, folders, settings. |
 | `faxriyor-sdk.js` | The SDK section pages use to talk to the extension. |
-| `aksiya.html` | A sample section (in Uzbek, Russian and English). |
 
 ## Connect
 
@@ -19,7 +18,7 @@ In the extension: **Control center → Updates** → link
 
 ## Add a section
 
-1. Create `xxx.html` (copy `aksiya.html`) and include `faxriyor-sdk.js`.
+1. Create `xxx.html` (the sample is `sections-kit/aksiya.html` in the extension repository) and include `faxriyor-sdk.js`.
 2. Add an entry to `faxriyor.json` → `"sections"` (`id`, `name`, `url`, `icon`, `accent`).
 3. Commit and push. The section appears in the menu at the next check or after
    "Update now".

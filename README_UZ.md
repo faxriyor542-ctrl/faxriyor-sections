@@ -10,7 +10,6 @@ shabloni. Uni alohida GitHub repoga qo'ying va **GitHub Pages** ni yoqing
 |---|---|
 | `faxriyor.json` | Kengaytma tekshirib turadigan asosiy fayl: bo'limlar, papkalar, sozlamalar. |
 | `faxriyor-sdk.js` | Bo'lim sahifalari kengaytma bilan gaplashishi uchun SDK. |
-| `aksiya.html` | Namuna bo'lim (o'zbek, rus va ingliz tillarida). |
 
 ## Ulash
 
@@ -19,7 +18,7 @@ Kengaytmada: **Boshqaruv markazi → Yangilanish** → havola
 
 ## Yangi bo'lim qo'shish
 
-1. Yangi `xxx.html` yarating (`aksiya.html` dan nusxa oling) va `faxriyor-sdk.js` ni ulang.
+1. Yangi `xxx.html` yarating (namuna — kengaytma reposidagi `sections-kit/aksiya.html`) va `faxriyor-sdk.js` ni ulang.
 2. `faxriyor.json` → `"sections"` ga yozuv qo'shing (`id`, `name`, `url`, `icon`, `accent`).
 3. O'zgarishni yuklang (commit/push). Bo'lim keyingi tekshiruvda yoki
    "Hozir yangilash" bosilganda menyuda paydo bo'ladi.
