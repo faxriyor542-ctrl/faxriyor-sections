@@ -6,9 +6,10 @@
     "folders": []
   },
   "extension": {
-    "latestVersion": "2.7.0",
-    "downloadUrl": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/faxriyor-chrome-v2.7.0.zip",
-    "message": ""
+    "latestVersion": "2.8.0",
+    "downloadUrl": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/faxriyor-chrome-v2.8.0.zip",
+    "message": "",
+    "downloadUrlFirefox": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/faxriyor-firefox-v2.8.0.zip"
   },
   "announcements": []
 }
