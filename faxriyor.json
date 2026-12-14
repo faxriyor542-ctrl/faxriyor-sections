@@ -6,10 +6,10 @@
     "folders": []
   },
   "extension": {
-    "latestVersion": "2.11.0",
-    "downloadUrl": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/dait-chrome-v2.11.0.zip",
+    "latestVersion": "2.11.1",
+    "downloadUrl": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/dait-chrome-v2.11.1.zip",
     "message": "",
-    "downloadUrlFirefox": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/dait-firefox-v2.11.0.zip"
+    "downloadUrlFirefox": "https://github.com/faxriyor542-ctrl/faxriyor-extension/raw/main/releases/dait-firefox-v2.11.1.zip"
   },
   "announcements": []
 }
